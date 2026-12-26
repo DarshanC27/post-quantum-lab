@@ -4,7 +4,7 @@
   "title": "A monitor for silent TLS downgrades from post-quantum keys",
   "tagline": "It watches the start of each TLS connection and warns when hybrid keys quietly go back to classical ones",
   "question": "Can a monitor that sees only the unencrypted start of each connection reliably spot a fall back to classical keys, with few false alarms?",
-  "answer": "The monitor found 230 of 230 real falls back to classical keys, each with exactly one alert. It raised 25 false alarms in 340 ordinary cases, all of one kind: two programs behind one address. No client ever fell back because the road was bad: in 140 tries under delay, loss and size limits, all 217 first messages still offered hybrid keys.",
+  "answer": "The monitor found 230 of 230 real falls back to classical keys, each with exactly one alert. It raised 25 false alarms in 340 ordinary cases, all of one kind: two programs behind one address. No client ever fell back because the road was bad: in 140 tries under delay, loss and size limits, all 218 first messages still offered hybrid keys.",
   "headline": [
     {
       "value": "230 of 230",
@@ -15,7 +15,7 @@
       "label": "ordinary cases with a false alarm"
     },
     {
-      "value": "0 of 217",
+      "value": "0 of 218",
       "label": "first messages that left hybrid keys out when the road was bad"
     }
   ],
@@ -54,7 +54,7 @@
     "Encrypted site names (ECH) would leave it with addresses only"
   ],
   "tests": {
-    "passed": 53,
+    "passed": 54,
     "failed": 0,
     "skipped": 0,
     "command": "python run.py tests",
