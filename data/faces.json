@@ -19,9 +19,11 @@
   "short": "With one Merkle proof in place of most signatures, a connection carries 4,372 bytes of keys, signatures and proof. An ordinary ML-DSA-44 chain needs 14,724. The client and the co-signers refused 31 of 31 attacks."
  },
  "P04": {
-  "value": "",
-  "unit": "",
-  "name": "Constant time"
+  "value": "5 of 24",
+  "unit": "builds kept a timing leak",
+  "name": "Constant time",
+  "question": "Can the compiler hide a timing leak?",
+  "short": "Yes. A dangerous division in an old version of ml-dsa (CVE-2026-22705) was in 5 of 24 builds, only at optimisation levels 0 and z. Whoever checked a normal release build would have missed it."
  },
  "P05": {
   "value": "100%",
@@ -54,8 +56,10 @@
   "question": "Can a satellite change its keys without ever locking the ground out?"
  },
  "P10": {
-  "value": "",
-  "unit": "",
-  "name": "DNSSEC testbed"
+  "value": "2,517 bytes",
+  "unit": "just to look up one name",
+  "name": "DNSSEC testbed",
+  "question": "What keeps a DNS server alive when its answers grow?",
+  "short": "Closing quiet connections. With ML-DSA-44 signatures, 500 extra questions a second and no limits, 0% of normal lookups succeeded in this lab. Closing connections after one quiet second brought back 100%."
  }
 }

@@ -1,0 +1,66 @@
+{
+  "id": "P10",
+  "slug": "pqc-dnssec-testbed",
+  "title": "A testbed for DNSSEC with post-quantum signatures",
+  "tagline": "Which server limits keep DNS healthy when ML-DSA-44 makes the answers much larger",
+  "question": "When DNSSEC answers grow because of ML-DSA-44, which server limits keep normal users served, and what do they cost?",
+  "answer": "In this small lab, the server runs out of TCP connections first. An address answer grows from 161 bytes with ECDSA to 2,517 bytes with ML-DSA-44, so far more answers have to go over TCP. With 500 extra questions a second, from clients that never close their connections, and no limits, 0% of normal ML-DSA lookups succeed, against 100% with ECDSA. Closing connections that have been quiet for one second brings that back to 100%, and all five limits together keep it at 100%.",
+  "headline": [
+    {
+      "value": "2,517 bytes",
+      "label": "ML-DSA-44 answer for an address, against 161 with ECDSA"
+    },
+    {
+      "value": "0%",
+      "label": "normal lookups that succeed with 500 extra questions a second and no limits"
+    },
+    {
+      "value": "100%",
+      "label": "the same when quiet TCP connections are closed after one second"
+    }
+  ],
+  "steps": [
+    "Write and sign a zone with ML-DSA-44 and with ECDSA",
+    "Serve it over UDP and TCP, with five limits that can be switched",
+    "Check every answer in a resolver with a cache",
+    "Let fifty users look names up at a fixed pace",
+    "Add load from inside the lab, with a top speed",
+    "Count sizes, waiting times and failures",
+    "Compare every limit alone and all together"
+  ],
+  "stack": [
+    "Python",
+    "dnspython",
+    "cryptography",
+    "Docker",
+    "Unbound",
+    "dig",
+    "tc netem"
+  ],
+  "algorithms": [
+    "ML-DSA-44",
+    "ECDSA P-256"
+  ],
+  "standards": [
+    "draft-westerbaan-dnssec-mldsa-05",
+    "FIPS 204",
+    "RFC 4035",
+    "RFC 6891",
+    "RFC 7766",
+    "RFC 7873",
+    "RFC 9018"
+  ],
+  "limits": [
+    "The server is written in Python: the results compare settings and algorithms, not the speed of real DNS servers.",
+    "All extra load comes from one address, so limits per address look better than they would against many.",
+    "One server, short record lifetimes, no NSEC3 and no wildcards.",
+    "The standard for algorithm 18 is still a draft."
+  ],
+  "tests": {
+    "passed": 41,
+    "failed": 0,
+    "skipped": 0,
+    "command": "python run.py tests",
+    "date": "2026-12-26"
+  }
+}

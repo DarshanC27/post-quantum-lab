@@ -1,0 +1,61 @@
+{
+  "id": "P04",
+  "slug": "pqc-constant-time-checker",
+  "title": "Constant-time checker for Rust post-quantum libraries",
+  "tagline": "Finds secret-dependent branches, lookups and divisions in Rust crypto, and warns when a new build adds one.",
+  "question": "Do these libraries stay constant-time across builds, and which kind of check finds which kind of leak?",
+  "answer": "Not in every build. The division behind CVE-2026-22705 was in 5 of 24 builds of ml-dsa 0.1.0-rc.2, only at optimisation levels 0 and z, and in none of the 24 builds of the next version, which fixed it. No single check is enough: secret tracking caught 4 of 5 leaky samples, the assembly scan 2 and the timing test 4, but all three together caught 5.",
+  "headline": [
+    {
+      "value": "5 of 5",
+      "label": "leaky samples caught, but by no single check"
+    },
+    {
+      "value": "5 of 24",
+      "label": "old ml-dsa builds that contain the division of CVE-2026-22705"
+    },
+    {
+      "value": "0 of 100",
+      "label": "false alarms of the timing test on safe code"
+    }
+  ],
+  "steps": [
+    "Crates and samples",
+    "Wrappers mark the secret",
+    "Several Rust compilers",
+    "Build matrix",
+    "Three checks",
+    "Allow list and history",
+    "Gate and dashboard"
+  ],
+  "stack": [
+    "Rust",
+    "C",
+    "Python",
+    "Valgrind",
+    "Capstone",
+    "SQLite",
+    "Docker"
+  ],
+  "algorithms": [
+    "ML-KEM-768",
+    "ML-DSA-65"
+  ],
+  "standards": [
+    "FIPS 203",
+    "FIPS 204"
+  ],
+  "limits": [
+    "If the checks find nothing, that is good news. It does not prove that there is nothing. No library is called safe here.",
+    "Check A only sees the paths that ran. It used two pairs of seeds for each operation.",
+    "Check B counts divisions only. Other instructions can take a variable time on some processors too, for example multiplication on small ones.",
+    "The timing test ran in Docker on a shared laptop. It is supporting evidence at best."
+  ],
+  "tests": {
+    "passed": 52,
+    "failed": 0,
+    "skipped": 0,
+    "command": "python run.py tests",
+    "date": "2026-12-26"
+  }
+}
