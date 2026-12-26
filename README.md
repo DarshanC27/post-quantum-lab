@@ -1,6 +1,6 @@
 # Post-Quantum Lab
 
-Eight projects about post-quantum cryptography. Each one asks a question and answers it with a working program,
+Nine projects about post-quantum cryptography. Each one asks a question and answers it with a working program,
 tests, a report and a picture story for a five-year-old.
 
 **Website: <https://darshanc27.github.io/post-quantum-lab/>**
@@ -13,6 +13,7 @@ tests, a report and a picture story for a five-year-old.
 | [Can the compiler hide a timing leak?](https://darshanc27.github.io/post-quantum-lab/pqc-constant-time-checker/) | [pqc-constant-time-checker](https://github.com/DarshanC27/pqc-constant-time-checker) | 52 passed |
 | [Which check should a relay in space do last?](https://darshanc27.github.io/post-quantum-lab/pqc-space-dtn/) | [pqc-space-dtn](https://github.com/DarshanC27/pqc-space-dtn) | 51 passed |
 | [How many later messages can a key thief read?](https://darshanc27.github.io/post-quantum-lab/pqc-messaging-ratchet/) | [pqc-messaging-ratchet](https://github.com/DarshanC27/pqc-messaging-ratchet) | 78 passed |
+| [Can a monitor notice when TLS quietly goes back to old keys?](https://darshanc27.github.io/post-quantum-lab/pqc-tls-downgrade-monitor/) | [pqc-tls-downgrade-monitor](https://github.com/DarshanC27/pqc-tls-downgrade-monitor) | 53 passed |
 | [Can a satellite change its keys without ever locking the ground out?](https://darshanc27.github.io/post-quantum-lab/pqc-cubesat-rekeying/) | [pqc-cubesat-rekeying](https://github.com/DarshanC27/pqc-cubesat-rekeying) | 56 passed |
 | [What keeps a DNS server alive when its answers grow?](https://darshanc27.github.io/post-quantum-lab/pqc-dnssec-testbed/) | [pqc-dnssec-testbed](https://github.com/DarshanC27/pqc-dnssec-testbed) | 41 passed |
 

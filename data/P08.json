@@ -1,0 +1,63 @@
+{
+  "id": "P08",
+  "slug": "pqc-tls-downgrade-monitor",
+  "title": "A monitor for silent TLS downgrades from post-quantum keys",
+  "tagline": "It watches the start of each TLS connection and warns when hybrid keys quietly go back to classical ones",
+  "question": "Can a monitor that sees only the unencrypted start of each connection reliably spot a fall back to classical keys, with few false alarms?",
+  "answer": "The monitor found 230 of 230 real falls back to classical keys, each with exactly one alert. It raised 25 false alarms in 340 ordinary cases, all of one kind: two programs behind one address. No client ever fell back because the road was bad: in 140 tries under delay, loss and size limits, all 217 first messages still offered hybrid keys.",
+  "headline": [
+    {
+      "value": "230 of 230",
+      "label": "real falls back to classical keys found, in cases with real clients"
+    },
+    {
+      "value": "25 of 340",
+      "label": "ordinary cases with a false alarm"
+    },
+    {
+      "value": "0 of 217",
+      "label": "first messages that left hybrid keys out when the road was bad"
+    }
+  ],
+  "steps": [
+    "A runner picks a client, a server and a condition",
+    "A real client connects through a relay that can add delay, loss or size limits",
+    "Zeek reads the unencrypted start of the connection",
+    "The log shows the key groups offered and chosen",
+    "A detector compares them with the best this pair has used",
+    "Weaker keys raise one alert, unless the change was planned",
+    "A scorer checks the alerts against the runner's own notes"
+  ],
+  "stack": [
+    "Python 3.13",
+    "Zeek 9.0.2",
+    "Docker",
+    "Go 1.27.5",
+    "nginx",
+    "Playwright"
+  ],
+  "algorithms": [
+    "X25519MLKEM768",
+    "X25519",
+    "ML-KEM-768"
+  ],
+  "standards": [
+    "RFC 8446",
+    "RFC 8701",
+    "RFC 10024",
+    "FIPS 203"
+  ],
+  "limits": [
+    "It is a small lab: 570 cases, 6 clients. The mix of events was chosen by hand",
+    "It can't know about hybrid keys that a pair used before it started to watch",
+    "Two programs behind one address look like one client that changed",
+    "Encrypted site names (ECH) would leave it with addresses only"
+  ],
+  "tests": {
+    "passed": 53,
+    "failed": 0,
+    "skipped": 0,
+    "command": "python run.py tests",
+    "date": "2026-12-26"
+  }
+}

@@ -45,9 +45,11 @@
   "name": "VPN handshake"
  },
  "P08": {
-  "value": "",
-  "unit": "",
-  "name": "TLS monitor"
+  "value": "230 of 230",
+  "unit": "silent falls noticed",
+  "name": "TLS monitor",
+  "question": "Can a monitor notice when TLS quietly goes back to old keys?",
+  "short": "Yes: all 230 real falls in this lab. It also gave 25 false alarms in 340 ordinary cases, each time because two programs shared one address. No client gave up its hybrid keys because the network was bad."
  },
  "P09": {
   "value": "0 of 180",
