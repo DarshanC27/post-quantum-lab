@@ -28,7 +28,7 @@
   "unit": "of real mail gets through",
   "name": "Space network",
   "question": "Which check should a relay in space do last?",
-  "short": "The signature. With 100 junk bundles for every real one, 100% of the real messages arrive when quick checks come first, and 36.5% when the signature does. Protection adds about 4,696 bytes to every bundle."
+  "short": "The signature. With 100 junk bundles for every real one, 100% of the real messages arrive when quick checks come first, and 36.5% when the signature does. This is a simulation of a slow processor that runs compiled code."
  },
  "P06": {
   "value": "127",
