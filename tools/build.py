@@ -2,7 +2,7 @@
 
     python tools/build.py              write every page
     python tools/build.py --check      fail if a page is out of date, a link is broken or a number has no source
-    python tools/build.py --collect    first copy the data and pages from the project folders next to this one
+    python tools/build.py --collect P06 P09    first copy the data and pages of these projects from the folders next to this one
 """
 import html
 import json
@@ -20,7 +20,8 @@ CODE = "https://github.com/DarshanC27/"
 esc = lambda s: html.escape(str(s), quote=True)
 text = lambda s: re.sub(r"(?<![\w-])-O\w\b", r'<span class="nb">\g<0></span>', esc(s))  # a compiler flag stays on one line
 
-# The printed face of each stamp: value, what it counts, short name. The value must appear in the project's own data.
+# The words on each stamp, and a short question and answer for the front page where the project's own are long.
+# Every number in them must appear in the project's own data: problems() checks that.
 FACE = json.loads((ROOT / "data/faces.json").read_text(encoding="utf-8"))
 THEMES = [("Devices and their code", ["P01", "P04"]), ("Keys, certificates and names", ["P02", "P03", "P10"]),
           ("Private conversations", ["P06", "P07", "P08"]), ("Space", ["P05", "P09"])]
@@ -36,18 +37,15 @@ HOME_LINK = """.home { position: absolute; left: 22px; top: 18px; font-size: 17p
 
 
 def collect():
-    for pid, folder in FOLDERS.items():
-        src = ROOT.parent / folder
-        if not (src / "project.json").is_file():
-            print("no project.json yet:", folder)
-            continue
+    for pid in [a for a in sys.argv if a in FOLDERS] or FOLDERS:
+        src = ROOT.parent / FOLDERS[pid]
         p = json.loads((src / "project.json").read_text(encoding="utf-8"))
         out = ROOT / p["slug"]
         out.mkdir(exist_ok=True)
         for a, b in (("results.html", "results.html"), ("story.html", "story.html"), ("docs/architecture.svg", "architecture.svg")):
             shutil.copyfile(src / a, out / b)
         story = (out / "story.html").read_text(encoding="utf-8")
-        assert story.count("<header><h1>") == 1 and story.count("</style>") == 1, folder
+        assert story.count("<header><h1>") == 1 and story.count("</style>") == 1, src
         story = story.replace("<header><h1>", '<header><a class="home" href="./">About this project</a><h1>').replace("</style>", HOME_LINK + "</style>")
         (out / "story.html").write_text(story, encoding="utf-8", newline="\n")
         (ROOT / f"data/{pid}.json").write_text(json.dumps(p, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
@@ -123,7 +121,7 @@ def home(ps):
             if k not in ps:
                 continue
             p = ps[k]
-            items += (f'<li class="q">{stamp(p, p["slug"] + "/", False, False)}<div><h3><a href="{p["slug"]}/">{esc(p["question"])}</a></h3><p>{text(brief(p["answer"]))}</p>'
+            items += (f'<li class="q">{stamp(p, p["slug"] + "/", False, False)}<div><h3><a href="{p["slug"]}/">{esc(ask(p))}</a></h3><p>{text(brief(p))}</p>'
                       f'<p class="go"><a href="{p["slug"]}/results.html">Results</a><a href="{p["slug"]}/story.html">Picture story</a><a href="{CODE}{p["slug"]}">Code</a></p></div></li>')
         if items:
             themes += f'<section class="theme"><h2>{esc(name)}</h2><ul>{items}</ul></section>'
@@ -152,10 +150,16 @@ def home(ps):
     return shell("Post-Quantum Lab", f"{n.capitalize()} project{"s" * (issued != 1)} on post-quantum cryptography, each with working code, tests, a report and a picture story.", body)
 
 
-def brief(answer):
-    """The first sentences, up to about two lines."""
+def ask(p):
+    return FACE[p["id"]].get("question") or p["question"]
+
+
+def brief(p):
+    """The short answer: the one in faces.json, or the first sentences of the project's own."""
+    if FACE[p["id"]].get("short"):
+        return FACE[p["id"]]["short"]
     out = ""
-    for sentence in re.split(r"(?<=[.!?]) (?=[A-Z0-9])", answer):
+    for sentence in re.split(r"(?<=[.!?]) (?=[A-Z0-9])", p["answer"]):
         if len(out) > 90:
             break
         out += " " + sentence
@@ -181,10 +185,10 @@ def project(p, ps):
     date = "{2} {1}|{0}".format(*(lambda y, m, d: (y, "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()[int(m) - 1], int(d)))(*t["date"].split("-")))
     mark = stamps.postmark(f"{t['passed']} TESTS PASSED", date, "POST-QUANTUM LAB", "ring")
     li = lambda xs: "".join(f"<li>{text(x)}</li>" for x in xs)
-    door = lambda q, word: f'<a href="../{q["slug"]}/">{stamp(q).replace(" role=\"img\"", "")}<span><small>{word}</small><span class="t">{esc(q["question"])}</span></span></a>'
+    door = lambda q, word: f'<a href="../{q["slug"]}/">{stamp(q).replace(" role=\"img\"", "")}<span><small>{word}</small><span class="t">{esc(ask(q))}</span></span></a>'
     skipped = f", {t['skipped']} skipped" if t["skipped"] else ""
     body = f"""<div class="wrap"><section class="envelope">
-<div><h1>{esc(p["question"])}</h1><p class="lead">{text(p["answer"])}</p>
+<div><h1>{esc(ask(p))}</h1><p class="lead">{text(p["answer"])}</p>
 <p class="buttons"><a class="button" href="results.html">See the results</a><a href="story.html">Read the picture story</a><a href="{CODE}{p["slug"]}">Get the code</a></p></div>
 <div class="franking">{stamp(p)}{mark}</div>
 </section></div>
@@ -207,7 +211,7 @@ def lost():
 
 
 def readme(ps):
-    rows = "\n".join(f'| [{p["question"]}]({SITE}{p["slug"]}/) | [{p["slug"]}]({CODE}{p["slug"]}) | {p["tests"]["passed"]} passed |' for p in ps.values())
+    rows = "\n".join(f'| [{ask(p)}]({SITE}{p["slug"]}/) | [{p["slug"]}]({CODE}{p["slug"]}) | {p["tests"]["passed"]} passed |' for p in ps.values())
     return f"""# Post-Quantum Lab
 
 {WORDS[len(ps)].capitalize()} project{"s" * (len(ps) != 1)} about post-quantum cryptography. Each one asks a question and answers it with a working program,
@@ -246,6 +250,9 @@ def problems(ps, out):
         said = json.dumps(p, ensure_ascii=False)
         if FACE[pid]["value"] not in said:
             bad.append(f"{pid}: the value on the stamp, {FACE[pid]['value']!r}, is not in the project's data")
+        numbers = lambda s: set(re.findall(r"\d[\d,.]*\d|\d", s))
+        for number in sorted(numbers(" ".join(str(v) for v in FACE[pid].values())) - numbers(said)):
+            bad.append(f"{pid}: {number} on the front page is not in the project's data")
         if p["tests"]["failed"] or not p["tests"]["passed"]:
             bad.append(f"{pid}: its tests did not all pass")
     for name, text in out.items():

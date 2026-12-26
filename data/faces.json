@@ -5,14 +5,18 @@
   "name": "Secure boot"
  },
  "P02": {
-  "value": "",
-  "unit": "",
-  "name": "Key conformance"
+  "value": "393 of 840",
+  "unit": "files split the readers",
+  "name": "Key conformance",
+  "question": "Do crypto libraries agree about the same key file?",
+  "short": "On 393 of 840 files, most of them slightly changed, five libraries and a strict reader don't agree. Of the 24 causes, 1 is a bug, 7 are choices that the standards allow, and in 16 the standard leaves a gap."
  },
  "P03": {
-  "value": "",
-  "unit": "",
-  "name": "Merkle tree CA"
+  "value": "4,372",
+  "unit": "bytes, instead of 14,724",
+  "name": "Merkle tree CA",
+  "question": "How small can post-quantum certificates get?",
+  "short": "With one Merkle proof in place of most signatures, a connection carries 4,372 bytes of keys, signatures and proof. An ordinary ML-DSA-44 chain needs 14,724. The client and the co-signers refused 31 of 31 attacks."
  },
  "P04": {
   "value": "",
@@ -25,9 +29,11 @@
   "name": "Space network"
  },
  "P06": {
-  "value": "",
-  "unit": "",
-  "name": "Messaging ratchet"
+  "value": "127",
+  "unit": "messages read after a theft",
+  "name": "Messaging ratchet",
+  "question": "How many later messages can a key thief read?",
+  "short": "A median of 127, if the post-quantum key travels in 32-byte pieces and the thief later gets a quantum computer. With 128-byte pieces it is 33. In a one-sided chat it is 558."
  },
  "P07": {
   "value": "",
@@ -40,9 +46,10 @@
   "name": "TLS monitor"
  },
  "P09": {
-  "value": "",
-  "unit": "",
-  "name": "CubeSat rekeying"
+  "value": "0 of 180",
+  "unit": "faults caused a lockout",
+  "name": "CubeSat rekeying",
+  "question": "Can a satellite change its keys without ever locking the ground out?"
  },
  "P10": {
   "value": "",
