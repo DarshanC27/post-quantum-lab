@@ -1,0 +1,52 @@
+{
+ "P01": {
+  "value": "70 to 0",
+  "unit": "faults that got through",
+  "name": "Secure boot"
+ },
+ "P02": {
+  "value": "",
+  "unit": "",
+  "name": "Key conformance"
+ },
+ "P03": {
+  "value": "",
+  "unit": "",
+  "name": "Merkle tree CA"
+ },
+ "P04": {
+  "value": "",
+  "unit": "",
+  "name": "Constant time"
+ },
+ "P05": {
+  "value": "",
+  "unit": "",
+  "name": "Space network"
+ },
+ "P06": {
+  "value": "",
+  "unit": "",
+  "name": "Messaging ratchet"
+ },
+ "P07": {
+  "value": "",
+  "unit": "",
+  "name": "VPN handshake"
+ },
+ "P08": {
+  "value": "",
+  "unit": "",
+  "name": "TLS monitor"
+ },
+ "P09": {
+  "value": "",
+  "unit": "",
+  "name": "CubeSat rekeying"
+ },
+ "P10": {
+  "value": "",
+  "unit": "",
+  "name": "DNSSEC testbed"
+ }
+}
