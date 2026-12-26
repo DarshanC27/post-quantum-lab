@@ -109,7 +109,7 @@ pre { background: var(--ink); color: #eaf3fc; padding: 20px 24px; margin: 0 0 18
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 64px; } .pair ul { margin: 0; padding-left: 1.1em; } .pair li { margin-bottom: 10px; } .pair li::marker { color: var(--red); }
 .made { margin: 0; } .made dt { font-weight: 700; margin-top: 14px; } .made dd { margin: 0; }
 .next { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; } .next a { display: grid; grid-template-columns: max-content 1fr; gap: 4px 20px; align-items: center; color: var(--ink); max-width: 430px; text-decoration: none; }
-.next .stamp { --p: 6.6px; background: none; } .next span.t { font: 22px/1.25 Hammersmith, "Gill Sans", sans-serif; text-decoration: underline; text-decoration-color: #7fa3cd; text-underline-offset: .18em; text-decoration-thickness: 1.5px; } .next a:hover .t { text-decoration-color: var(--ink); }
+.next .stamp { --p: 6.6px; background: none; } .next span.t { font: 22px/1.32 Hammersmith, "Gill Sans", sans-serif; text-decoration: underline; text-decoration-color: #7fa3cd; text-underline-offset: .18em; text-decoration-thickness: 1.5px; } .next a:hover .t { text-decoration-color: var(--ink); }
 .next small { display: block; font: 16px/1.4 Cabin, sans-serif; text-decoration: none; }
 
 footer { background: var(--ink); color: #dfeafa; } footer a { color: #fff; } footer .wrap { padding-top: 52px; padding-bottom: 56px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px 60px; } footer h2 { color: #fff; font-size: 30px; }

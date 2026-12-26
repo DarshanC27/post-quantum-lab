@@ -59,7 +59,7 @@ ART = {
     "P02": (CORAL, O, g(152, 312, .94, key(TEAL, "wow"), rot=8) + g(60, 320, .54, d.animal("owl", hat="grad")) + g(243, 320, .54, d.animal("fox", "sneaky", pose="point"), flip=True)),
     "P03": ("#8FD0F7", O, E(150, 322, 118, 13, "#74B9E6", 0) + g(150, 320, .77, tree())),
     "P04": (TEAL, O, g(112, 320, .8, d.animal("cat", "happy", "chef", "hold")) + g(112, 296, .27, C(0, -20, 60, "#8A5A3C", 12) + C(-20, -34, 9, d.CREAM, 0) + C(18, -8, 9, d.CREAM, 0) + C(16, -42, 9, d.CREAM, 0)) + g(232, 320, .78, watch())),
-    "P05": ("#2B3566", WHITE, stars([(36, 160, 3), (262, 132, 4), (276, 262, 2.5), (28, 236, 3), (178, 128, 2.5)]) + E(150, 372, 230, 74, "#D9A47E", 0)
+    "P05": ("#2B3566", WHITE, stars([(36, 160, 3), (262, 132, 4), (276, 262, 2.5), (28, 236, 3), (178, 128, 2.5)]) + E(150, 372, 230, 74, "#A85C36", 0)
             + g(150, 268, .78, sat("happy")) + g(66, 332, .6, letter(SUN), rot=-10) + g(236, 328, .6, letter(RED), rot=9)),
     "P06": ("#FFA6C4", O, g(84, 320, .78, d.animal("cat", "happy", pose="point")) + g(222, 320, .72, d.animal("dog", "happy", pose="wave"), flip=True) + g(160, 170, .5, piece(SUN), rot=-12) + g(232, 160, .5, piece(TEAL), rot=14)),
     "P07": ("#6FCB79", O, g(182, 318, .9, tunnel()) + g(76, 322, .76, d.animal("fox", "happy", pose="none")) + g(168, 180, .5, lock(GREY)) + g(222, 180, .5, lock(SUN))),
